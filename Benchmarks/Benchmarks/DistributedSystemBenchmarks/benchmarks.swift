@@ -11,7 +11,7 @@ import Benchmark
 //  Each group declares its `register()` after the functions its rows measure. The optimizer
 //  can specialize a generic function before it has optimized it, when the only call reaches it
 //  from a closure declared earlier, and the specialization of `Payloads.roundtrip(_:frame:)`
-//  then copies every message it reads.
+//  then copies every message it reads (https://github.com/swiftlang/swift/issues/94686).
 
 // Not main-actor isolated: the harness calls it from its nonisolated `registerBenchmarks()`,
 // which Swift 6.4 refuses for a main-actor `let`.
