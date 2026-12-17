@@ -31,5 +31,9 @@ fi
 
 chmod +x "${xcframework_dir}/lib${LIBRARY_NAME}.so"
 
+# Swift Build links a product shared by several executables as one .so, without its binary targets: importers then get only autolinked libraries
+sed -i "s|^// swift-module-flags: |&-module-link-name ${LIBRARY_NAME} |" "${xcframework_dir}/${MODULE_NAME}.swiftinterface"
+grep -q "^// swift-module-flags: -module-link-name ${LIBRARY_NAME} " "${xcframework_dir}/${MODULE_NAME}.swiftinterface"
+
 cat Scripts/Build/Linux.template.plist | sed "s/__LIBRARY__/${LIBRARY_NAME}/g" > "${OUTPUT_NAME}/Info.plist"
 zip -r "${OUTPUT_NAME}.zip" "${OUTPUT_NAME}"
